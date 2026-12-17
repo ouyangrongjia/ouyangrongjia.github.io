@@ -5,14 +5,14 @@ title: "从 STL 到 STEP，再到 CAD 诊断 Agent"
 featured: true
 draft: false
 tags: ["大模型应用","CAD逆向","Agent","MCP","RAG","C++"]
-description: "拆解水密修复、曲面拟合、六项验收与 STEP 减面事务，沿两套现有工程设计一个能追溯证据的 CAD 诊断助手。"
+description: "独立记录两套工业几何逆向与曲面缩减工程的核心架构，以及在此基础上规划 CAD 诊断 Agent 的工程边界设计。"
 ---
 
 之前跑出过一份很容易让人误读的重建报告：前发件带有内腔，Creo 读回了一个闭合实体，开边和几何检查问题数都是零，翻到报告末尾，完整评估却写着 **FAIL**。
 
 这件事直接决定了我准备先给 CAD Agent 接什么工具。用户问“为什么没过”时，最有价值的动作是先找到这一轮的检查记录，而不是贸然重跑一遍拟合——重跑既解释不了原来的结果，还容易把两次运行的证据混在一起。
 
-[系列总览](/posts/llm-app-series-index/) · [工具调用专项测验](/exams/llm-app-exam.html?module=3)
+[我的博客首页](/) · [大模型应用知识笔记总览](/posts/llm-app-series-index/)
 
 ## 一、两套工程，两个几何基准
 
@@ -127,11 +127,9 @@ python -m tools.stl_to_step --stl "D:/models/part.stl" --output "runs/part"
 | `images/features.png` | 红色特征线包括平面棱面共边网络和未被覆盖的闭环，蓝色独立锐棱会裁去与红线重叠的部分。检查特征是否落在原网格上，再核对实际参与拟合的记录 |
 | `images/accuracy.png` | 看双向偏差的空间分布。结合 `metrics/distance_samples.npz` 和数值报告回到超限样点 |
 
-### 回到开头的前发件
+### 回到开头的前发件案例
 
-这次记录来自 `step-patch-optimizer` 的 `data/runs/v16-random-e2e-20261124-3c5243bb/RUN.md`，是旧流程留档。该次独立评估在 `intermediate/evaluation/run.json`，路径与前面介绍的整件入口不同。
-
-原件有 1,294,064 个三角形。两个壳的 BPA 候选都没通过拓扑检查，自动模式用了清理后的网格。外壳三轮拟合后导出一度中断，后来从保存的 `fit.npz` 恢复导出，再装配内腔。最终读回 1 个实体、2 个壳、1,364 张面。
+以一次带内腔的前发件整件重建为例：原件包含 1,294,064 个三角形，两个壳的 BPA 候选都没通过拓扑检查，自动模式回退使用了清理后的网格。外壳三轮拟合后导出曾发生中断，后续从保存的 `fit.npz` 恢复导出并装配内腔，最终读回 1 个实体、2 个壳、1,364 张面。
 
 | 项目 | 运行记录 | 判定 |
 | --- | --- | --- |
@@ -252,4 +250,4 @@ ShapeDocument
 
 ---
 
-[上一篇 · 评测与优化](/posts/llm-app-06-eval-optimization-basics/) · [系列总览](/posts/llm-app-series-index/) · [进入模拟考试](/exams/llm-app-exam.html)
+[返回博客首页](/) · [大模型应用知识笔记总览](/posts/llm-app-series-index/)
