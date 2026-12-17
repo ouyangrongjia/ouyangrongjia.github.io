@@ -1,0 +1,313 @@
+{
+  "version": "2.0.0",
+  "total": 1100,
+  "open": 108,
+  "modules": [
+    {
+      "m": 0,
+      "file": "m1.json",
+      "slug": "llm-app-01-foundations",
+      "total": 180,
+      "kinds": {
+        "concept": 48,
+        "scenario": 114,
+        "open": 18
+      },
+      "difficulty": [60, 60, 60],
+      "answers": [41, 41, 40, 40],
+      "points": {
+        "1": {
+          "total": 30,
+          "open": 3,
+          "concept": 9,
+          "scenario": 18
+        },
+        "2": {
+          "total": 30,
+          "open": 3,
+          "concept": 8,
+          "scenario": 19
+        },
+        "3": {
+          "total": 30,
+          "open": 3,
+          "concept": 8,
+          "scenario": 19
+        },
+        "4": {
+          "total": 30,
+          "open": 3,
+          "concept": 7,
+          "scenario": 20
+        },
+        "5": {
+          "total": 30,
+          "open": 3,
+          "concept": 8,
+          "scenario": 19
+        },
+        "6": {
+          "total": 30,
+          "open": 3,
+          "concept": 8,
+          "scenario": 19
+        }
+      }
+    },
+    {
+      "m": 1,
+      "file": "m2.json",
+      "slug": "llm-app-02-prompt-structured-output",
+      "total": 160,
+      "kinds": {
+        "concept": 37,
+        "scenario": 108,
+        "open": 15
+      },
+      "difficulty": [55, 55, 50],
+      "answers": [36, 36, 36, 37],
+      "points": {
+        "7": {
+          "total": 32,
+          "open": 3,
+          "concept": 9,
+          "scenario": 20
+        },
+        "8": {
+          "total": 32,
+          "open": 3,
+          "concept": 7,
+          "scenario": 22
+        },
+        "9": {
+          "total": 32,
+          "open": 3,
+          "concept": 8,
+          "scenario": 21
+        },
+        "10": {
+          "total": 32,
+          "open": 3,
+          "concept": 6,
+          "scenario": 23
+        },
+        "11": {
+          "total": 32,
+          "open": 3,
+          "concept": 7,
+          "scenario": 22
+        }
+      }
+    },
+    {
+      "m": 2,
+      "file": "m3.json",
+      "slug": "llm-app-03-tool-calling-mcp",
+      "total": 160,
+      "kinds": {
+        "concept": 32,
+        "scenario": 113,
+        "open": 15
+      },
+      "difficulty": [55, 55, 50],
+      "answers": [37, 36, 36, 36],
+      "points": {
+        "12": {
+          "total": 32,
+          "open": 3,
+          "concept": 7,
+          "scenario": 22
+        },
+        "13": {
+          "total": 32,
+          "open": 3,
+          "concept": 6,
+          "scenario": 23
+        },
+        "14": {
+          "total": 32,
+          "open": 3,
+          "concept": 7,
+          "scenario": 22
+        },
+        "15": {
+          "total": 32,
+          "open": 3,
+          "concept": 7,
+          "scenario": 22
+        },
+        "16": {
+          "total": 32,
+          "open": 3,
+          "concept": 5,
+          "scenario": 24
+        }
+      }
+    },
+    {
+      "m": 3,
+      "file": "m4.json",
+      "slug": "llm-app-04-agent-architecture-memory",
+      "total": 180,
+      "kinds": {
+        "concept": 48,
+        "scenario": 114,
+        "open": 18
+      },
+      "difficulty": [60, 60, 60],
+      "answers": [41, 40, 40, 41],
+      "points": {
+        "17": {
+          "total": 30,
+          "open": 3,
+          "concept": 10,
+          "scenario": 17
+        },
+        "18": {
+          "total": 30,
+          "open": 3,
+          "concept": 9,
+          "scenario": 18
+        },
+        "19": {
+          "total": 30,
+          "open": 3,
+          "concept": 8,
+          "scenario": 19
+        },
+        "20": {
+          "total": 30,
+          "open": 3,
+          "concept": 8,
+          "scenario": 19
+        },
+        "21": {
+          "total": 30,
+          "open": 3,
+          "concept": 7,
+          "scenario": 20
+        },
+        "22": {
+          "total": 30,
+          "open": 3,
+          "concept": 6,
+          "scenario": 21
+        }
+      }
+    },
+    {
+      "m": 4,
+      "file": "m5.json",
+      "slug": "llm-app-05-rag-pipeline",
+      "total": 180,
+      "kinds": {
+        "concept": 49,
+        "scenario": 113,
+        "open": 18
+      },
+      "difficulty": [60, 60, 60],
+      "answers": [40, 41, 41, 40],
+      "points": {
+        "23": {
+          "total": 30,
+          "open": 3,
+          "concept": 9,
+          "scenario": 18
+        },
+        "24": {
+          "total": 30,
+          "open": 3,
+          "concept": 8,
+          "scenario": 19
+        },
+        "25": {
+          "total": 30,
+          "open": 3,
+          "concept": 6,
+          "scenario": 21
+        },
+        "26": {
+          "total": 30,
+          "open": 3,
+          "concept": 11,
+          "scenario": 16
+        },
+        "27": {
+          "total": 30,
+          "open": 3,
+          "concept": 7,
+          "scenario": 20
+        },
+        "28": {
+          "total": 30,
+          "open": 3,
+          "concept": 8,
+          "scenario": 19
+        }
+      }
+    },
+    {
+      "m": 5,
+      "file": "m6.json",
+      "slug": "llm-app-06-eval-optimization-basics",
+      "total": 240,
+      "kinds": {
+        "concept": 61,
+        "scenario": 155,
+        "open": 24
+      },
+      "difficulty": [80, 80, 80],
+      "answers": [54, 54, 54, 54],
+      "points": {
+        "29": {
+          "total": 30,
+          "open": 3,
+          "concept": 8,
+          "scenario": 19
+        },
+        "30": {
+          "total": 30,
+          "open": 3,
+          "concept": 6,
+          "scenario": 21
+        },
+        "31": {
+          "total": 30,
+          "open": 3,
+          "concept": 5,
+          "scenario": 22
+        },
+        "32": {
+          "total": 30,
+          "open": 3,
+          "concept": 6,
+          "scenario": 21
+        },
+        "33": {
+          "total": 30,
+          "open": 3,
+          "concept": 10,
+          "scenario": 17
+        },
+        "34": {
+          "total": 30,
+          "open": 3,
+          "concept": 9,
+          "scenario": 18
+        },
+        "35": {
+          "total": 30,
+          "open": 3,
+          "concept": 11,
+          "scenario": 16
+        },
+        "36": {
+          "total": 30,
+          "open": 3,
+          "concept": 6,
+          "scenario": 21
+        }
+      }
+    }
+  ]
+}
