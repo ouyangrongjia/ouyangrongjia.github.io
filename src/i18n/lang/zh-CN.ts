@@ -4,6 +4,7 @@ export default {
   nav: {
     home: "首页",
     posts: "文章",
+    practice: "刷题",
     tags: "标签",
     about: "关于",
     archives: "归档",

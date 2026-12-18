@@ -1,0 +1,270 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import IconSearch from "@/assets/icons/IconSearch.svg";
+import IconX from "@/assets/icons/IconX.svg";
+import { combined, plans, sources } from "@/data/leetcode/plans";
+import { questions } from "@/data/leetcode/questions";
+import config from "@/config";
+import "@/styles/leetcode.css";
+
+const targets = new Set(Object.values(combined).flat());
+const shared = combined["两单共有"].length;
+const extra = [...sources.keys()].filter(id => !targets.has(id)).length;
+---
+
+<Layout
+  title={`刷题清单 | ${config.site.title}`}
+  description="力扣面试经典 150 题和 Hot 100。按专题刷题、记录进度，用一句话回顾每题的解法。"
+>
+  <Header />
+  <main id="main-content" class="app-layout">
+    <div id="practice" data-pagefind-ignore>
+      <div class="heading">
+        <h1 class="text-2xl font-semibold sm:text-3xl">刷题清单</h1>
+        <button id="manage" class="text-action">
+          <svg viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="M4 8h16l-4-4M20 16H4l4 4"></path></svg
+          >
+          管理进度
+        </button>
+      </div>
+      <div class="plans" role="group" aria-label="选择题单">
+        {
+          plans.map(({ key, label, groups, url }, index) => {
+            const total = Object.values(groups).flat().length;
+            return (
+              <button
+                class="plan"
+                data-plan={key}
+                data-groups={JSON.stringify(groups)}
+                data-url={url}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                <span>{label}</span>
+                <span class="count">
+                  <b>0</b> / {total}
+                </span>
+                <span aria-hidden="true" class="track">
+                  <span />
+                </span>
+              </button>
+            );
+          })
+        }
+      </div>
+      <div id="storage-warning" role="alert" hidden>
+        浏览器无法保存进度，请在离开前导出备份。
+      </div>
+      <div class="toolbar">
+        <div class="filters">
+          <label class="query">
+            <IconSearch aria-hidden="true" />
+            <input
+              type="search"
+              id="query"
+              aria-label="搜索题号、题名或知识点"
+              placeholder="题号、题名或知识点"
+              autocomplete="off"
+            />
+          </label>
+          <select id="group" aria-label="选择分组">
+            <option value="">全部专题</option>
+          </select>
+          <select id="difficulty" aria-label="难度">
+            <option value="">全部难度</option>
+            <option>简单</option><option>中等</option><option>困难</option>
+          </select>
+          <select id="status" aria-label="刷题状态">
+            <option value="">全部状态</option>
+            <option value="todo">待刷</option>
+            <option value="done">已刷</option>
+            <option value="once">只刷 1 次</option>
+            <option value="repeat">刷过多次</option>
+            <option value="review">待复习</option>
+          </select>
+        </div>
+        <div class="tools">
+          <span id="matches" role="status"></span>
+          <a
+            id="official"
+            class="text-action"
+            target="_blank"
+            rel="noopener noreferrer">力扣题单 ↗</a
+          >
+          <span id="overlap" hidden>重合 {shared} 题</span>
+          <button id="reset" class="text-action" hidden>清除筛选</button>
+          <button id="toggle-all" class="text-action" aria-pressed="false"
+            >展开笔记</button
+          >
+        </div>
+      </div>
+      <p id="company-info" hidden>
+        题目来自个人面经。点来源看原帖，{extra} 道扩展题仅计入本栏。
+      </p>
+      <noscript>开启 JavaScript 后可以筛选题目和保存进度。</noscript>
+      <template id="group-template">
+        <li class="group-heading">
+          <h2></h2>
+          <span></span>
+        </li>
+      </template>
+      <ul id="questions">
+        {
+          Object.entries(questions).map(
+            ([key, [title, slug, level, topic, note, tags]]) => {
+              const id = Number(key);
+              const source = sources.get(id);
+              return (
+                <li
+                  data-id={id}
+                  data-level={level}
+                  data-keywords={tags}
+                  data-extra={targets.has(id) ? undefined : "true"}
+                >
+                  <div class="row">
+                    <select
+                      class="times"
+                      aria-label={`${id}. ${title} 刷题次数`}
+                      autocomplete="off"
+                    >
+                      <option value="0">待刷</option>
+                      {Array.from({ length: 10 }, (_, i) => (
+                        <option value={i + 1}>{i + 1} 次</option>
+                      ))}
+                      <option value="custom">自填次数</option>
+                    </select>
+                    <div class="question">
+                      <a
+                        class="title"
+                        href={`https://leetcode.cn/problems/${slug}/`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span class="number">{id}.</span> {title}
+                        <span aria-hidden="true" class="open-link">
+                          ↗
+                        </span>
+                      </a>
+                      {source && (
+                        <a
+                          class="report"
+                          href={source.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {!targets.has(id) && <span>扩展 · </span>}
+                          {source.company} · {source.round} ↗
+                        </a>
+                      )}
+                    </div>
+                    <span class="topic">{topic}</span>
+                    <span class="level">{level}</span>
+                    <button
+                      class="note-toggle"
+                      aria-label={`${title}的笔记`}
+                      aria-expanded="false"
+                      aria-controls={`note-${id}`}
+                    >
+                      笔记{" "}
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </button>
+                    <button
+                      class="star"
+                      aria-label={`${title}待复习`}
+                      aria-pressed="false"
+                      title="标为待复习"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9Z" />
+                      </svg>
+                    </button>
+                  </div>
+                  <p class="note" id={`note-${id}`} hidden>
+                    {note}
+                  </p>
+                </li>
+              );
+            }
+          )
+        }
+      </ul>
+      <p id="empty" hidden></p>
+      <a href="#main-content" class="back text-action">回到顶部 ↑</a>
+
+      <dialog id="count-editor" aria-labelledby="count-title">
+        <form method="dialog">
+          <h2 id="count-title" class="text-lg font-semibold">刷题次数</h2>
+          <p id="editing-title"></p>
+          <input
+            type="number"
+            min="0"
+            max="9999"
+            required
+            step="1"
+            inputmode="numeric"
+            aria-label="自填次数"
+          />
+          <div class="actions">
+            <button class="primary" value="save">保存</button>
+            <button class="text-action" value="cancel" formnovalidate
+              >取消</button
+            >
+          </div>
+        </form>
+      </dialog>
+      <dialog id="progress" aria-labelledby="progress-title">
+        <div class="heading">
+          <h2 id="progress-title" class="text-xl font-semibold">管理进度</h2>
+          <button id="close" aria-label="关闭"
+            ><IconX aria-hidden="true" /></button
+          >
+        </div>
+        <p>
+          点「待刷」选择刷过的次数，星标留作复习。进度按题数统计，只保存在当前浏览器。
+        </p>
+        <h3>导入力扣记录</h3>
+        <p>
+          登录力扣后，<a
+            href="https://leetcode.cn/api/problems/all/"
+            target="_blank"
+            rel="noopener noreferrer">打开做题记录 ↗</a
+          >，全选复制页面内容，粘贴到下方。
+        </p>
+        <textarea
+          id="paste"
+          rows="3"
+          aria-label="粘贴力扣记录"
+          placeholder="粘贴整段 JSON 数据"
+          spellcheck="false"
+          autocomplete="off"></textarea>
+        <p class="hint">力扣已通过的题记作 1 次。合并时保留较高次数和星标。</p>
+        <div class="actions">
+          <button id="import" class="primary">合并进度</button>
+          <button id="choose" class="text-action">导入文件</button>
+          <input
+            type="file"
+            id="upload"
+            accept=".json,application/json"
+            hidden
+          />
+          <button id="export" class="text-action">导出备份</button>
+        </div>
+        <div id="message" role="status"></div>
+      </dialog>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import { setupPractice } from "@/scripts/leetcode";
+
+  document.addEventListener("astro:page-load", () => {
+    const root = document.getElementById("practice");
+    if (root) setupPractice(root);
+  });
+</script>

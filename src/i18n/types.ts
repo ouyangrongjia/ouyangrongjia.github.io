@@ -2,6 +2,7 @@ export interface UIStrings {
   nav: {
     home: string;
     posts: string;
+    practice: string;
     tags: string;
     about: string;
     archives: string;
