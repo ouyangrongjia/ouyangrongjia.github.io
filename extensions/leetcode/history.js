@@ -29,6 +29,16 @@ async function graph(selection, expectedUser) {
   return data;
 }
 
+function normalize(value) {
+  return String(value ?? "").trim().toLowerCase();
+}
+
+// 判题标记可能是字符串。"false" 和 "0" 都表示已经判完。
+function isPending(entry) {
+  const flag = normalize(entry.isPending);
+  return flag === "true" || flag === "1";
+}
+
 async function head(user) {
   const data = await graph(
     `recent:submissionList(offset:0,limit:${pageSize}) { ${fields} }`,
@@ -38,7 +48,7 @@ async function head(user) {
   if (!Array.isArray(recent)) throw new Error("incomplete");
   // 最近一页只用于判断是否发生变动，不用它估计历史次数。
   const cursor =
-    recent.length && recent.every(s => s.id && !s.isPending)
+    recent.length && recent.every(s => s.id && !isPending(s))
       ? JSON.stringify(recent.map(s => [s.id, s.status, s.statusDisplay]))
       : null;
   return { user: data.userStatus.userSlug, cursor };
@@ -63,14 +73,14 @@ async function solvedQuestions(questions) {
   return [...solved];
 }
 
+const passedStatuses = new Set(["accepted", "通过", "已通过", "ac"]);
+
 function accepted(entry) {
-  if (entry.isPending) return false;
-  const status = String(entry.statusDisplay ?? "")
-    .trim()
-    .toLowerCase();
+  if (isPending(entry)) return false;
   return (
     Number(entry.status) === 10 ||
-    ["accepted", "通过", "已通过", "ac"].includes(status)
+    passedStatuses.has(normalize(entry.status)) ||
+    passedStatuses.has(normalize(entry.statusDisplay))
   );
 }
 
