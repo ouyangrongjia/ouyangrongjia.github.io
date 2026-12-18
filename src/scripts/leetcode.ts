@@ -1,3 +1,5 @@
+import { setupLeetCodeSync } from "./leetcode-sync";
+
 const storageKey = "leetcode.practice.v1";
 
 type Progress = { counts: Record<string, number>; review: number[] };
@@ -79,6 +81,7 @@ export function setupPractice(root: HTMLElement) {
   );
   // 只存正次数。题单进度统计题号，重复练习只更新次数。
   const counts = new Map<number, number>();
+  let accountCounts: Map<number, number> | null = null;
   const review = new Set<number>();
   let groups: { title: string; heading: HTMLElement; ids: number[] }[] = [];
 
@@ -121,8 +124,9 @@ export function setupPractice(root: HTMLElement) {
   }
 
   function render() {
+    const visibleCounts = accountCounts ?? counts;
     for (const { button, ids } of plans) {
-      const count = ids.filter(id => counts.has(id)).length;
+      const count = ids.filter(id => visibleCounts.has(id)).length;
       button.querySelector("b")!.textContent = String(count);
       button.querySelector<HTMLElement>(".track span")!.style.width =
         (count / ids.length) * 100 + "%";
@@ -135,7 +139,11 @@ export function setupPractice(root: HTMLElement) {
       let shown = 0;
       for (const id of ids) {
         const { el, text, times, star } = rows.get(id)!;
-        const n = counts.get(id) ?? 0;
+        const n = visibleCounts.get(id) ?? 0;
+        times.disabled = accountCounts !== null;
+        times.title = accountCounts
+          ? "来自力扣。可在管理进度中切回本机手填"
+          : "选择刷题次数";
         if (times.value !== String(n)) {
           times.querySelector("[data-custom]")?.remove();
           if (n > 10) {
@@ -165,7 +173,7 @@ export function setupPractice(root: HTMLElement) {
       }
       heading.hidden = shown === 0;
       heading.querySelector("span")!.textContent =
-        ids.filter(id => counts.has(id)).length + " / " + ids.length;
+        ids.filter(id => visibleCounts.has(id)).length + " / " + ids.length;
       visible += shown;
     }
     get("#matches").textContent = "共 " + visible + " 题";
@@ -331,4 +339,8 @@ export function setupPractice(root: HTMLElement) {
   read();
   const plan = new URLSearchParams(location.search).get("plan");
   selectPlan(plans.find(item => item.button.dataset.plan === plan) ?? plans[0]);
+  setupLeetCodeSync(root, next => {
+    accountCounts = next;
+    render();
+  });
 }

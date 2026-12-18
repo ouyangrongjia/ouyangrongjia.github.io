@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "刷题清单 · 力扣同步",
+  "version": "1.0.0",
+  "description": "在 ouyangrongjia 的刷题清单中显示当前力扣中国站账号的通过次数。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://leetcode.cn/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["https://ouyangrongjia.github.io/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

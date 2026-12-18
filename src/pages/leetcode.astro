@@ -30,6 +30,10 @@ const extra = [...sources.keys()].filter(id => !targets.has(id)).length;
           管理进度
         </button>
       </div>
+      <div id="sync-bar" hidden>
+        <span id="sync-state" role="status"></span>
+        <button id="sync-now" class="text-action">立即同步</button>
+      </div>
       <div class="plans" role="group" aria-label="选择题单">
         {
           plans.map(({ key, label, groups, url }, index) => {
@@ -223,37 +227,80 @@ const extra = [...sources.keys()].filter(id => !targets.has(id)).length;
             ><IconX aria-hidden="true" /></button
           >
         </div>
+        <h3>力扣自动同步</h3>
         <p>
-          点「待刷」选择刷过的次数，星标留作复习。进度按题数统计，只保存在当前浏览器。
+          每次提交通过计 1
+          次。换电脑后装好扩展，登录同一力扣账号即可查看。手填次数和星标留在本机。
         </p>
-        <h3>导入力扣记录</h3>
-        <p>
-          登录力扣后，<a
-            href="https://leetcode.cn/api/problems/all/"
-            target="_blank"
-            rel="noopener noreferrer">打开做题记录 ↗</a
-          >，全选复制页面内容，粘贴到下方。
-        </p>
-        <textarea
-          id="paste"
-          rows="3"
-          aria-label="粘贴力扣记录"
-          placeholder="粘贴整段 JSON 数据"
-          spellcheck="false"
-          autocomplete="off"></textarea>
-        <p class="hint">力扣已通过的题记作 1 次。合并时保留较高次数和星标。</p>
-        <div class="actions">
-          <button id="import" class="primary">合并进度</button>
-          <button id="choose" class="text-action">导入文件</button>
-          <input
-            type="file"
-            id="upload"
-            accept=".json,application/json"
-            hidden
-          />
-          <button id="export" class="text-action">导出备份</button>
+        <div id="sync-connected" hidden>
+          <p id="sync-details" role="status"></p>
+          <div class="actions">
+            <button id="switch-mode" class="text-action">切回本机记录</button>
+            <a
+              href="https://leetcode.cn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="login-link"
+              hidden>登录力扣 ↗</a
+            >
+          </div>
         </div>
-        <div id="message" role="status"></div>
+        <details id="sync-install">
+          <summary
+            ><a download href="/leetcode-sync.zip">下载同步扩展</a> · 安装步骤</summary
+          >
+          <ol class="ms-5 mt-2 list-decimal">
+            <li>
+              解压到固定目录。打开 <code>edge://extensions</code> 或 <code
+                >chrome://extensions</code
+              >。
+            </li>
+            <li>
+              打开「开发人员模式」，点「加载解压缩的扩展」，选择含 manifest.json
+              的文件夹。
+            </li>
+            <li>
+              在同一浏览器<a
+                href="https://leetcode.cn/"
+                target="_blank"
+                rel="noopener noreferrer">登录力扣</a
+              >，刷新此页。
+            </li>
+          </ol>
+        </details>
+        <div id="manual-tools">
+          <p>点「待刷」手动记录次数，星标留作复习。以下操作只影响本机。</p>
+          <h3>导入力扣记录</h3>
+          <p>
+            登录力扣后，<a
+              href="https://leetcode.cn/api/problems/all/"
+              target="_blank"
+              rel="noopener noreferrer">打开做题记录 ↗</a
+            >，全选复制页面内容，粘贴到下方。
+          </p>
+          <textarea
+            id="paste"
+            rows="3"
+            aria-label="粘贴力扣记录"
+            placeholder="粘贴整段 JSON 数据"
+            spellcheck="false"
+            autocomplete="off"></textarea>
+          <p class="hint">
+            力扣已通过的题记作 1 次。合并时保留较高次数和星标。
+          </p>
+          <div class="actions">
+            <button id="import" class="primary">合并进度</button>
+            <button id="choose" class="text-action">导入文件</button>
+            <input
+              type="file"
+              id="upload"
+              accept=".json,application/json"
+              hidden
+            />
+            <button id="export" class="text-action">导出备份</button>
+          </div>
+          <div id="message" role="status"></div>
+        </div>
       </dialog>
     </div>
   </main>

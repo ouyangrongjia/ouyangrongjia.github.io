@@ -47,6 +47,51 @@
   .heading {
     justify-content: space-between;
   }
+  #sync-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    color: var(--quiet);
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+  }
+  #sync-now {
+    white-space: nowrap;
+  }
+  #sync-now:disabled {
+    color: var(--quiet);
+    cursor: wait;
+  }
+  #sync-install,
+  #sync-connected {
+    font-size: 0.875rem;
+    padding: 0.7rem 0.8rem;
+    margin: 0.75rem 0;
+    background: var(--tint);
+    border-radius: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+  #sync-install summary {
+    cursor: pointer;
+  }
+  #sync-install a {
+    font-weight: 600;
+  }
+  #sync-details,
+  #sync-connected .actions {
+    margin: 0.15rem 0;
+  }
+  #manual-tools {
+    border-top: 1px solid var(--line);
+    padding-top: 0.25rem;
+  }
+  .times:disabled {
+    appearance: none;
+    opacity: 1;
+    text-align: center;
+    cursor: default;
+  }
   .plans {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
